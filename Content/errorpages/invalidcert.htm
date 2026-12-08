@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>证书错误：导航已阻止</title>
+    <link rel="stylesheet" type="text/css" href="ErrorPageStyles.css">
+    <script src="ErrorPageScripts.js" language="javascript" type="text/javascript"></script>
+</head>
+
+<body onload="goToLocalizedErrorPage()">
+    <div id="Wrapper">
+        <div id="invalidcert">
+            <table>
+                <tr>
+                    <td>
+                        <span id="erroricon">&#xE72F;</span>
+                    </td>
+                    <td>
+                        <h2 id="invalidcert_header">此网站的安全证书存在问题</h2>
+                        <p id="invalidcert_body1">建议关闭此网页，不要继续访问此网站。</p>
+                        <p id="invalidcert_body2">此网站的安全证书与网站地址不匹配，可能有人试图欺骗你，或拦截你发送到服务器的数据。</p>
+                        <br />
+                        <table>
+                            <tr><td><span id="smallgoodicon">&#xE727;</span></td><td><a href="about:home"><id id="invalidcert_gohome">转到我的主页</id></a></td></tr>
+                            <tr><td><br /></td></tr>
+                            <tr><td><span id="smallerroricon">&#xE72F;</span></td><td><a href="#" id="continueLink" onclick="continueCertificateNavigation(); return false;"><id id="invalidcert_continue">继续访问此网页（不推荐）</id></a></td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>This page is having a problem loading</title>
+    <link rel="stylesheet" type="text/css" href="ErrorPageStyles.css">
+    <script src="ErrorPageScripts.js" language="javascript" type="text/javascript"></script>
+</head>
+
+<body onload="goToLocalizedErrorPage()">
+    <div id="Wrapper">
+        <div id="ACR">
+            <table>
+                <tr>
+                    <td>
+                        <span id="icon">&#xE946;</span>
+                    </td>
+                    <td>
+                        <h1 id="acr_depnx_error_header">This page is up to no good</h1>
+                        <p id="acr_depnx_error_body1">We've detected that this page is trying to access your system memory and closed it before it could do something harmful.</p>
+                        <p id="acr_depnx_error_body2">Try this</p>
+                        <ul>
+                            <li><a href="about:home"><id id="acr_depnx_error_gohome">Go to my homepage</id></a></li>
+                            <li><a href="#" onclick="window.open(); return false;"><id id="acr_depnx_error_opennewtab">Open a new tab</id></a></li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html> 

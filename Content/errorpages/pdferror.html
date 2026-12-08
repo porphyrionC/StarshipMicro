@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>PDF error</title>
+    <link rel="stylesheet" type="text/css" href="ErrorPageStyles.css">
+    <script src="ErrorPageScripts.js" language="javascript" type="text/javascript"></script>
+</head>
+
+<body onload="goToLocalizedErrorPage()">
+    <div id="Wrapper">
+        <div id="HTTP500">
+            <table>
+                <tr>
+                    <td><span id="icon">&#xE946;</span> </td>
+                    <td>
+                            <h1 id="pdferror_header">Couldn’t open PDF</h1>
+                            <p id="pdferror_body">Something’s keeping this PDF from opening.</p>
+                        <ul>
+                            <li><a href="#" onclick="window.history.back(); return false;"><id id="pdferror_goback">Go back to the last page</id></a></li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html> 

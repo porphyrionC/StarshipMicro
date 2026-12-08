@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>HTTP 500 error</title>
+    <link rel="stylesheet" type="text/css" href="ErrorPageStyles.css">
+    <script src="ErrorPageScripts.js" language="javascript" type="text/javascript"></script>
+</head>
+
+<body onload="goToLocalizedErrorPage()">
+    <div id="Wrapper">
+        <div id="HTTP500">
+            <table>
+                <tr>
+                    <td>
+                        <span id="icon">&#xE946;</span>
+                    </td>
+                    <td>
+                        <h1 id="http500_header1">HTTP 500 error</h1>
+                        <h1 id="http500_header2">That's odd...  Microsoft Edge can&rsquo;t find this page</h1>
+                        <p id="http500_body1">This page can&rsquo;t be displayed, because this site&rsquo;s server might be under maintenance or there could be a programming error.</p>
+                        <p id="http500_body2">Try this</p>
+                        <ul>
+                            <li><a href="#" onclick="clickGoBack(); return false;"><id id="http500_goback">Go back to the last page</id></a></li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html> 

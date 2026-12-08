@@ -1,0 +1,585 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星舰微端</title>
+  <!-- 外壳不是网页，不需要站点图标；显式给一个空图标，避免每次启动都请求不到的 /favicon.ico。 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="micro.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body data-shell="true" data-maximized="false" data-fullscreen="false">
+  <div class="shell-splash" id="shell-splash" aria-hidden="true"><img src="edge-logo-white.png" alt=""></div>
+    <section class="browser-window" aria-label="星舰微端浏览器窗口">
+    <header class="tab-bar">
+      <div class="tabs" role="tablist" aria-label="标签页">
+        <div class="tab active" data-tab-id="1">
+          <button class="tab-main" type="button" role="tab" aria-selected="true">
+            <span class="page-icon" aria-hidden="true"></span>
+            <span class="tab-audio" role="button" aria-label="将此标签页静音" title="将此标签页静音" aria-hidden="true"></span>
+            <span class="tab-title">新建标签页</span>
+          </button>
+          <button class="tab-close mdl-glyph" type="button" aria-label="关闭标签页">&#xE8BB;</button>
+        </div>
+      </div>
+
+      <button class="new-tab mdl-glyph" type="button" aria-label="新建标签页">&#xE710;</button>
+      <div class="drag-region"></div>
+
+      <div class="caption-buttons" aria-label="窗口控制">
+        <button class="caption-button minimize-window" type="button" aria-label="最小化"><span class="minimize-glyph"></span></button>
+        <button class="caption-button maximize-window" type="button" aria-label="还原"><span class="maximize-glyph"></span></button>
+        <button class="caption-button close-window" type="button" aria-label="关闭"><span class="close-glyph"></span><span class="close-tooltip">关闭</span></button>
+      </div>
+    </header>
+
+    <nav class="toolbar" aria-label="浏览工具栏">
+      <button class="tool-button back-button" type="button" aria-label="后退">
+        <span class="toolbar-glyph" aria-hidden="true">&#xE72B;</span>
+      </button>
+      <button class="tool-button forward-button" type="button" aria-label="前进" disabled>
+        <span class="toolbar-glyph" aria-hidden="true">&#xE72A;</span>
+      </button>
+      <button class="tool-button refresh-button" type="button" aria-label="刷新">
+        <span class="toolbar-glyph refresh-icon" aria-hidden="true">&#xE72C;</span>
+        <span class="toolbar-glyph stop-icon" aria-hidden="true">&#xE711;</span>
+      </button>
+      <button class="tool-button home-button" type="button" aria-label="主页" title="主页" hidden>
+        <span class="toolbar-glyph" aria-hidden="true">&#xE80F;</span>
+      </button>
+
+      <span class="address-divider" aria-hidden="true"></span>
+      <form class="address-form" autocomplete="off" spellcheck="false">
+        <input
+          class="address-bar"
+          type="text"
+          value=""
+          aria-label="地址栏"
+          autocapitalize="off"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </form>
+      <div class="address-suggestions" role="listbox" aria-label="地址栏建议" hidden></div>
+
+      <div class="toolbar-actions">
+        <button class="tool-button reading-button" type="button" aria-label="阅读视图" disabled>
+          <span class="toolbar-glyph" aria-hidden="true">&#xE736;</span>
+        </button>
+        <span class="toolbar-separator" aria-hidden="true"></span>
+        <button class="tool-button favorite-button" type="button" aria-label="添加到收藏夹">
+          <span class="toolbar-glyph favorite-glyph" aria-hidden="true">&#xE734;</span>
+        </button>
+        <button class="tool-button hub-button" type="button" aria-label="中心" title="中心(收藏夹、阅读列表、历史记录和下载)">
+          <span class="toolbar-glyph" aria-hidden="true">&#xEA37;</span>
+        </button>
+        <button class="tool-button more-button" type="button" aria-label="更多" aria-expanded="false">
+          <span class="toolbar-glyph" aria-hidden="true">&#xE712;</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="find-bar" role="search" aria-label="在页面上查找" hidden>
+      <span class="find-label">在页面上查找</span>
+      <input class="find-input" type="text" placeholder="输入要搜索的文本" autocomplete="off" spellcheck="false">
+      <output class="find-status" aria-live="polite">没有任何结果</output>
+      <button class="find-button find-previous mdl-glyph" type="button" aria-label="上一个结果">&#xE76B;</button>
+      <button class="find-button find-next mdl-glyph" type="button" aria-label="下一个结果">&#xE76C;</button>
+      <button class="find-options-button" type="button" aria-expanded="false">选项<span aria-hidden="true">⌄</span></button>
+      <div class="find-options-menu" hidden>
+        <label><input class="find-match-case" type="checkbox"> 区分大小写</label>
+        <label><input class="find-whole-word" type="checkbox"> 全字匹配</label>
+      </div>
+      <button class="find-close mdl-glyph" type="button" aria-label="关闭查找">&#xE711;</button>
+    </div>
+
+    <aside class="more-menu" aria-label="更多菜单" hidden>
+      <button class="menu-item new-window-command" type="button">
+        <span class="menu-icon menu-icon-window" aria-hidden="true"></span>
+        <span class="menu-label">新窗口</span>
+        <span class="menu-shortcut">Ctrl+N</span>
+      </button>
+      <div class="menu-separator"></div>
+      <div class="zoom-row">
+        <span class="zoom-label">缩放</span>
+        <div class="zoom-control" role="group" aria-label="缩放">
+          <button class="zoom-button zoom-out" type="button" aria-label="缩小 10%">
+            <span class="zoom-glyph zoom-minus" aria-hidden="true"></span>
+          </button>
+          <label class="zoom-input-wrap" title="输入缩放比例，回车生效">
+            <input class="zoom-input" type="text" inputmode="numeric" value="100" maxlength="4" aria-label="缩放比例（%）">
+            <span class="zoom-percent" aria-hidden="true">%</span>
+          </label>
+          <button class="zoom-button zoom-in" type="button" aria-label="放大 10%">
+            <span class="zoom-glyph zoom-plus" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button class="zoom-expand" type="button" aria-label="全屏" title="全屏 (F11)">
+          <span class="zoom-expand-glyph" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="menu-separator"></div>
+      <button class="menu-item find-page-command" type="button">
+        <span class="menu-icon menu-icon-find" aria-hidden="true"></span>
+        <span class="menu-label">在页面上查找</span>
+        <span class="menu-shortcut">Ctrl+F</span>
+      </button>
+      <button class="menu-item print-command" type="button">
+        <span class="menu-icon menu-icon-print" aria-hidden="true"></span>
+        <span class="menu-label">打印</span>
+        <span class="menu-shortcut">Ctrl+P</span>
+      </button>
+      <button class="menu-item pin-start-command" type="button">
+        <span class="menu-icon menu-icon-pin" aria-hidden="true"></span>
+        <span class="menu-label">固定到“开始”屏幕</span>
+      </button>
+      <button class="menu-item devtools-command" type="button">
+        <span class="menu-icon menu-icon-tools" aria-hidden="true"></span>
+        <span class="menu-label">开发人员工具</span>
+        <span class="menu-shortcut">F12</span>
+      </button>
+      <button class="menu-item open-ie-command" type="button">
+        <span class="menu-icon menu-icon-ie" aria-hidden="true"></span>
+        <span class="menu-label">使用 Internet Explorer 打开</span>
+      </button>
+      <div class="menu-separator"></div>
+      <button class="menu-item open-settings" type="button">
+        <span class="menu-icon menu-icon-settings" aria-hidden="true"></span>
+        <span class="menu-label">设置</span>
+      </button>
+    </aside>
+
+    <aside class="settings-panel" aria-label="设置" data-pinned="false" hidden>
+      <header class="settings-header">
+        <strong>设置</strong>
+        <button class="settings-pin" type="button" aria-label="固定设置" title="固定设置">
+          <span class="panel-glyph settings-pin-glyph" aria-hidden="true">&#xE718;</span>
+          <span class="panel-glyph settings-close-glyph" aria-hidden="true">&#xE711;</span>
+        </button>
+      </header>
+      <div class="settings-scroll">
+        <label class="setting-label" for="theme-select">选择主题</label>
+        <select class="edge-select" id="theme-select"><option value="light">浅色</option><option value="dark">暗色</option></select>
+
+        <button class="settings-link open-import-favorites" type="button" hidden>导入其他浏览器中的收藏夹</button>
+
+        <section class="setting-section">
+          <span class="setting-label">打开方式</span>
+          <label class="radio-line"><input type="radio" name="open-mode" value="start">起始页</label>
+          <label class="radio-line"><input type="radio" name="open-mode" value="new-tab">新建标签页</label>
+          <label class="radio-line"><input type="radio" name="open-mode" value="previous">前页</label>
+          <label class="radio-line"><input type="radio" name="open-mode" value="specific">特定页</label>
+          <div class="startup-specific-settings">
+            <select class="edge-select" id="startup-page-select">
+              <option value="msn">MSN</option>
+              <option value="bing">必应</option>
+              <option value="custom">自定义</option>
+            </select>
+            <div class="startup-custom-editor" hidden>
+              <div class="startup-custom-list"></div>
+              <form class="startup-custom-add-form">
+                <input class="startup-custom-add-input" type="text" aria-label="添加自定义启动网址" placeholder="输入网址">
+                <button class="startup-custom-add" type="submit" aria-label="添加自定义网址"></button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="setting-section">
+          <label class="setting-label" for="new-tab-select">新标签页打开方式</label>
+          <select class="edge-select" id="new-tab-select">
+            <option value="top-sites-and-content">热门站点和建议的内容</option>
+            <option value="top-sites">热门站点</option>
+            <option value="blank">空白页</option>
+          </select>
+        </section>
+
+        <section class="setting-section">
+          <span class="setting-label">清除浏览数据</span>
+          <button class="gray-button open-clear-data-settings" type="button">选择要清除的内容</button>
+        </section>
+
+        <section class="setting-section">
+          <h2>正在读取</h2>
+          <label class="setting-label" for="reading-style">阅读视图风格</label>
+          <select class="edge-select" id="reading-style">
+            <option value="default">默认</option>
+            <option value="light">亮</option>
+            <option value="sepia">中</option>
+            <option value="dark">暗</option>
+          </select>
+          <label class="setting-label" for="reading-size">阅读视图字号</label>
+          <select class="edge-select" id="reading-size">
+            <option value="small">小</option>
+            <option value="medium">中</option>
+            <option value="large">大</option>
+            <option value="extra-large">超大</option>
+          </select>
+        </section>
+
+        <section class="setting-section">
+          <h2>高级设置</h2>
+          <button class="gray-button open-advanced-settings" type="button">查看高级设置</button>
+        </section>
+
+        <section class="about-section">
+          <h2>关于此应用</h2>
+          <p>星舰微端 <span id="about-app-version"></span> · WebView2 <span id="about-webview-version">正在读取版本</span></p>
+          <p>@ 2026 星舰微端</p>
+          <button class="settings-link" type="button">使用条款</button>
+          <button class="settings-link" type="button">隐私声明</button>
+        </section>
+      </div>
+    </aside>
+
+    <aside class="advanced-settings-panel" aria-label="高级设置" hidden>
+      <header class="settings-header">
+        <button class="advanced-settings-back mdl-glyph" type="button" aria-label="返回设置">&#xE72B;</button>
+        <strong>高级设置</strong>
+        <button class="advanced-settings-pin" type="button" aria-label="固定高级设置" title="固定高级设置">
+          <span class="panel-glyph advanced-pin-glyph" aria-hidden="true">&#xE718;</span>
+          <span class="panel-glyph advanced-close-glyph" aria-hidden="true">&#xE711;</span>
+        </button>
+      </header>
+      <div class="advanced-settings-scroll">
+        <label class="setting-switch advanced-setting home-button-setting">
+          <span>显示主页按钮</span>
+          <span class="switch-line"><input class="home-button-toggle" type="checkbox"><span>关</span></span>
+        </label>
+        <form class="home-page-editor" hidden>
+          <input class="home-page-input" type="text" aria-label="主页地址" value="about:start" autocomplete="off" spellcheck="false">
+          <button class="gray-button home-page-save" type="submit" disabled>保存</button>
+        </form>
+        <label class="setting-switch advanced-setting">
+          <span>阻止弹出窗口</span>
+          <span class="switch-line"><input class="popup-blocker-toggle" type="checkbox" checked><span>开</span></span>
+        </label>
+        <label class="setting-switch advanced-setting">
+          <span>使用 Adobe Flash Player</span>
+          <span class="switch-line"><input class="flash-player-toggle" type="checkbox" checked><span>开</span></span>
+        </label>
+        <label class="setting-switch advanced-setting">
+          <span>始终使用插入光标浏览</span>
+          <span class="switch-line"><input class="caret-browsing-toggle" type="checkbox"><span>关</span></span>
+        </label>
+        <p class="advanced-description">插入光标浏览时，可以使用键盘来选择文本。按 F7 将为当前标签页启用插入光标浏览功能。</p>
+
+        <section class="advanced-group">
+          <h2>隐私和服务</h2>
+          <p class="advanced-description">某些功能可能会将数据保存你的设备上，或者会将其发送给 Microsoft 以改进你的浏览体验。</p>
+          <button class="settings-link" type="button">了解更多信息</button>
+        </section>
+
+        <label class="setting-switch advanced-setting">
+          <span>让我选择保存密码</span>
+          <span class="switch-line"><input class="password-save-toggle" type="checkbox" checked><span>开</span></span>
+        </label>
+        <button class="settings-link advanced-inline-link manage-passwords-button" type="button" hidden>管理我保存的密码</button>
+        <label class="setting-switch advanced-setting">
+          <span>保存表单项</span>
+          <span class="switch-line"><input class="form-autofill-toggle" type="checkbox" checked><span>开</span></span>
+        </label>
+        <label class="setting-switch advanced-setting">
+          <span>发送 “Do Not Track” 请求</span>
+          <span class="switch-line"><input class="do-not-track-toggle" type="checkbox"><span>关</span></span>
+        </label>
+        <label class="setting-switch advanced-setting advanced-disabled cortana-setting">
+          <span>让 Cortana 在 Microsoft Edge 中协助我</span>
+          <span class="switch-line"><input class="cortana-toggle" type="checkbox" disabled><span>关</span></span>
+        </label>
+        <p class="advanced-description cortana-unavailable-note">你必须打开系统 Cortana 才能启用此设置。</p>
+
+        <label class="setting-label" id="advanced-search-provider-label">地址栏搜索方式</label>
+        <div class="search-provider-picker">
+          <button class="search-provider-picker-button" type="button" aria-labelledby="advanced-search-provider-label" aria-haspopup="listbox" aria-expanded="false">
+            <span class="search-provider-picker-value"></span>
+            <span class="search-provider-picker-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="search-provider-picker-list" role="listbox" aria-labelledby="advanced-search-provider-label" hidden></div>
+        </div>
+
+        <label class="setting-switch advanced-setting">
+          <span>我键入时显示搜索建议</span>
+          <span class="switch-line"><input class="search-suggestions-toggle" type="checkbox" checked><span>开</span></span>
+        </label>
+
+        <label class="setting-label" for="advanced-cookie-policy">Cookie</label>
+        <select class="edge-select cookie-policy-select" id="advanced-cookie-policy">
+          <option value="allow">不阻止 Cookie</option>
+          <option value="third-party">仅阻止第三方 Cookie</option>
+          <option value="block-all">阻止所有 Cookie</option>
+        </select>
+
+        <label class="setting-switch advanced-setting">
+          <span>允许站点在我设备上存储受保护的媒体许可证</span>
+          <span class="switch-line"><input class="protected-media-toggle" type="checkbox" checked><span>开</span></span>
+        </label>
+        <label class="setting-switch advanced-setting">
+          <span>使用页面预测功能来加快浏览速度、改进阅读并优化我的整体体验</span>
+          <span class="switch-line"><input class="page-prediction-toggle" type="checkbox" checked><span>开</span></span>
+        </label>
+        <label class="setting-switch advanced-setting">
+          <span>启用 SmartScreen 筛选，保护我的计算机免受不良网站和下载内容的威胁</span>
+          <span class="switch-line"><input class="smart-screen-toggle" type="checkbox" checked><span>开</span></span>
+        </label>
+      </div>
+    </aside>
+
+    <aside class="search-provider-panel" aria-label="添加搜索提供程序" hidden>
+      <header class="settings-header">
+        <button class="search-provider-back mdl-glyph" type="button" aria-label="返回高级设置">&#xE72B;</button>
+        <strong>添加搜索提供程序</strong>
+        <span></span>
+      </header>
+      <div class="search-provider-content">
+        <label class="setting-label" for="search-provider-name">搜索方式名称</label>
+        <input id="search-provider-name" class="settings-text-input search-provider-name" type="text" autocomplete="off">
+        <label class="setting-label" for="search-provider-url">搜索方式地址</label>
+        <input id="search-provider-url" class="settings-text-input search-provider-url" type="text" autocomplete="off" placeholder="https://example.com/search?q={searchTerms}">
+        <p class="search-provider-hint">请使用 {searchTerms} 表示搜索内容。</p>
+        <p class="search-provider-error" hidden></p>
+        <button class="gray-button search-provider-default" type="button">添加为默认值</button>
+        <button class="gray-button search-provider-add" type="button">添加</button>
+        <button class="gray-button search-provider-delete" type="button">删除</button>
+      </div>
+    </aside>
+
+    <aside class="import-favorites-panel" aria-label="导入收藏夹" hidden>
+      <header class="settings-header">
+        <button class="import-favorites-back mdl-glyph" type="button" aria-label="返回设置">&#xE72B;</button>
+        <strong>导入收藏夹</strong>
+        <button class="import-favorites-pin" type="button" aria-label="固定导入收藏夹" title="固定导入收藏夹">
+          <span class="panel-glyph import-pin-glyph" aria-hidden="true">&#xE718;</span>
+          <span class="panel-glyph import-close-glyph" aria-hidden="true">&#xE711;</span>
+        </button>
+      </header>
+      <div class="import-favorites-content">
+        <div class="import-browser-list" aria-live="polite"></div>
+        <p class="import-favorites-status" hidden></p>
+        <button class="gray-button import-favorites-confirm" type="button" disabled>导入</button>
+      </div>
+    </aside>
+
+    <aside class="settings-clear-data-panel" aria-label="清除浏览数据" hidden>
+      <header class="clear-data-header">
+        <button class="settings-clear-data-back mdl-glyph" type="button" aria-label="返回设置">&#xE72B;</button>
+        <strong>清除浏览数据</strong>
+        <button class="settings-clear-data-pin" type="button" aria-label="固定清除浏览数据" title="固定清除浏览数据">
+          <span class="panel-glyph settings-clear-pin-glyph" aria-hidden="true">&#xE718;</span>
+          <span class="panel-glyph settings-clear-close-glyph" aria-hidden="true">&#xE711;</span>
+        </button>
+      </header>
+      <div class="clear-data-content">
+        <label><input class="settings-clear-history-check" data-clear-kind="history" type="checkbox" checked>浏览历史记录</label>
+        <label><input data-clear-kind="cookies" type="checkbox" checked>Cookie 和保存的网站数据</label>
+        <label><input data-clear-kind="cache" type="checkbox" checked>缓存的数据和文件</label>
+        <label><input data-clear-kind="downloads" type="checkbox">下载历史记录</label>
+        <label><input data-clear-kind="autofill" type="checkbox">表单数据</label>
+        <label><input data-clear-kind="passwords" type="checkbox">密码</label>
+        <button class="clear-data-details settings-clear-data-details" type="button" aria-expanded="false">显示详细信息⌄</button>
+        <div class="clear-data-extra settings-clear-data-extra" hidden>
+          <label><input data-clear-kind="site-data" type="checkbox">媒体许可证</label>
+          <label><input data-clear-kind="settings" type="checkbox">弹出窗口例外</label>
+          <label><input data-clear-kind="settings" type="checkbox">位置权限</label>
+          <label><input data-clear-kind="settings" type="checkbox">全屏权限</label>
+          <label><input data-clear-kind="settings" type="checkbox">兼容性权限</label>
+        </div>
+        <button class="clear-data-confirm settings-clear-data-confirm" type="button">清除</button>
+        <button class="clear-data-help" type="button">了解有关清除数据的详细信息</button>
+      </div>
+    </aside>
+
+
+    <aside class="password-manager-panel" aria-label="管理密码" hidden>
+      <header class="settings-header">
+        <button class="password-manager-back mdl-glyph" type="button" aria-label="返回高级设置">&#xE72B;</button>
+        <strong>管理密码</strong>
+        <span></span>
+      </header>
+      <div class="password-manager-list"></div>
+      <p class="password-manager-empty" hidden></p>
+    </aside>
+
+    <section class="password-save-flyout" role="dialog" aria-live="polite" hidden>
+      <h2>是否保存密码?</h2>
+      <p class="password-save-origin"></p>
+      <p class="password-save-user"></p>
+      <div class="password-save-actions">
+        <button class="password-save-confirm" type="button">保存</button>
+        <button class="password-save-dismiss" type="button">暂不</button>
+      </div>
+    </section>
+
+    <aside class="hub-panel" aria-label="中心" data-pinned="false" hidden>
+      <nav class="hub-tabs" role="tablist" aria-label="中心栏目">
+        <button class="hub-tab active" type="button" role="tab" aria-selected="true" data-hub-page="favorites" aria-label="收藏夹">
+          <span class="hub-tab-glyph" aria-hidden="true">&#xE734;</span>
+        </button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-page="reading-list" aria-label="阅读列表">
+          <span class="hub-tab-glyph" aria-hidden="true">&#xE7BC;</span>
+        </button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-page="history" aria-label="历史记录">
+          <span class="hub-tab-glyph" aria-hidden="true">&#xE81C;</span>
+        </button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-page="downloads" aria-label="下载">
+          <span class="hub-tab-glyph" aria-hidden="true">&#xE896;</span>
+        </button>
+        <span class="hub-tabs-spacer"></span>
+        <button class="hub-pin" type="button" aria-label="固定中心" title="固定中心">
+          <span class="panel-glyph hub-pin-glyph" aria-hidden="true">&#xE718;</span>
+          <span class="panel-glyph hub-close-glyph" aria-hidden="true">&#xE711;</span>
+        </button>
+      </nav>
+
+      <section class="hub-page active" role="tabpanel" data-hub-page="favorites">
+        <header class="hub-page-header hub-favorites-header">
+          <button class="hub-favorites-back mdl-glyph" type="button" aria-label="返回收藏夹" hidden>&#xE72B;</button>
+          <strong>收藏夹</strong>
+          <span class="hub-favorites-chevron mdl-glyph" hidden>&#xE76C;</span>
+          <span class="hub-favorites-folder-name" hidden>收藏夹栏</span>
+          <button class="import-favorites" type="button" hidden>导入收藏夹</button>
+        </header>
+        <div class="hub-favorites-list"></div>
+        <div class="hub-empty hub-favorites-empty">你将在此处看到收藏夹。</div>
+      </section>
+      <section class="hub-page" role="tabpanel" data-hub-page="reading-list" hidden>
+        <header class="hub-page-header"><strong>阅读列表</strong></header>
+        <div class="hub-reading-list"></div>
+        <div class="hub-empty hub-reading-list-empty">填写阅读列表时，请单击 ☆ 以保存你想要留待以后阅读的文章。</div>
+      </section>
+      <section class="hub-page" role="tabpanel" data-hub-page="history" hidden>
+        <header class="hub-page-header hub-history-header"><strong>历史记录</strong><button class="clear-all-history" type="button">清除所有历史记录</button></header>
+        <div class="hub-history-list"></div>
+        <div class="hub-empty hub-history-empty">你会在此处看到自你访问站点以来的浏览历史记录。</div>
+      </section>
+      <section class="hub-page" role="tabpanel" data-hub-page="downloads" hidden>
+        <header class="hub-page-header"><strong>下载</strong><button class="open-downloads-folder" type="button">打开文件夹</button></header>
+        <div class="hub-downloads-list"></div>
+        <div class="hub-empty hub-downloads-empty">你会在此处看到当前的和过去的下载。</div>
+      </section>
+
+      <section class="clear-data-panel" aria-label="清除浏览数据" hidden>
+        <header class="clear-data-header">
+          <button class="clear-data-back mdl-glyph" type="button" aria-label="返回历史记录">&#xE72B;</button>
+          <strong>清除浏览数据</strong>
+          <button class="clear-data-pin mdl-glyph" type="button" aria-label="固定清除浏览数据面板">&#xE718;</button>
+        </header>
+        <div class="clear-data-content">
+          <label><input class="clear-history-check" data-clear-kind="history" type="checkbox" checked>浏览历史记录</label>
+          <label><input data-clear-kind="cookies" type="checkbox" checked>Cookie 和保存的网站数据</label>
+          <label><input data-clear-kind="cache" type="checkbox" checked>缓存的数据和文件</label>
+          <label><input data-clear-kind="downloads" type="checkbox">下载历史记录</label>
+          <label><input data-clear-kind="autofill" type="checkbox">表单数据</label>
+          <label><input data-clear-kind="passwords" type="checkbox">密码</label>
+          <button class="clear-data-details" type="button" aria-expanded="false">显示详细信息⌄</button>
+          <div class="clear-data-extra" hidden>
+            <label><input data-clear-kind="site-data" type="checkbox">媒体许可证</label>
+            <label><input data-clear-kind="settings" type="checkbox">弹出窗口例外</label>
+            <label><input data-clear-kind="settings" type="checkbox">位置权限</label>
+            <label><input data-clear-kind="settings" type="checkbox">全屏权限</label>
+            <label><input data-clear-kind="settings" type="checkbox">兼容性权限</label>
+          </div>
+          <button class="clear-data-confirm" type="button">清除</button>
+          <button class="clear-data-help" type="button">了解有关清除数据的详细信息</button>
+        </div>
+      </section>
+    </aside>
+
+    <aside class="favorite-flyout" aria-label="添加到收藏夹或阅读列表" hidden>
+      <nav class="favorite-flyout-tabs" role="tablist">
+        <button class="favorite-flyout-tab active" type="button" role="tab" aria-selected="true" data-favorite-page="favorite">
+          <span class="favorite-tab-glyph" aria-hidden="true">&#xE734;</span>
+          <span>收藏夹</span>
+        </button>
+        <button class="favorite-flyout-tab" type="button" role="tab" aria-selected="false" data-favorite-page="reading-list">
+          <span class="favorite-tab-glyph" aria-hidden="true">&#xE7BC;</span>
+          <span>阅读列表</span>
+        </button>
+      </nav>
+
+      <section class="favorite-flyout-page" data-favorite-page="favorite">
+        <label for="favorite-name">名称</label>
+        <div class="favorite-name-row"><input id="favorite-name" type="text"><button class="clear-favorite-name mdl-clear-glyph" type="button" aria-label="清除名称">&#xE711;</button></div>
+        <label class="favorite-location-label" for="favorite-location">创建位置</label>
+        <select id="favorite-location">
+          <option value="root">收藏夹</option>
+        </select>
+        <button class="create-favorite-folder" type="button">创建新的文件夹</button>
+        <div class="favorite-folder-fields" hidden>
+          <label for="favorite-folder-name">文件夹名称</label>
+          <input id="favorite-folder-name" type="text" autocomplete="off">
+        </div>
+      </section>
+
+      <section class="favorite-flyout-page reading-list-add" data-favorite-page="reading-list" hidden>
+        <div class="reading-list-preview" aria-hidden="true"></div>
+        <label for="reading-list-name">名称</label>
+        <input id="reading-list-name" type="text">
+      </section>
+
+      <div class="favorite-flyout-actions">
+        <button class="confirm-favorite" type="button">添加</button>
+        <button class="cancel-favorite" type="button">取消</button>
+      </div>
+    </aside>
+
+    <div class="tab-context-menu" role="menu" aria-label="标签页" hidden>
+      <button type="button" role="menuitem" data-tab-command="new-tab">新建标签页</button>
+      <button type="button" role="menuitem" data-tab-command="reload">重新加载</button>
+      <button type="button" role="menuitem" data-tab-command="duplicate">复制标签页</button>
+      <div class="tab-menu-separator"></div>
+      <button type="button" role="menuitem" data-tab-command="close">关闭标签页</button>
+      <button type="button" role="menuitem" data-tab-command="close-others">关闭其他标签页</button>
+      <button type="button" role="menuitem" data-tab-command="close-right">关闭右侧的标签页</button>
+    </div>
+
+    <div class="favorite-context-menu" role="menu" hidden>
+      <button type="button" role="menuitem" data-favorite-command="open-new-tab">在新标签页中打开</button>
+      <button type="button" role="menuitem" data-favorite-command="create-folder">创建新的文件夹</button>
+      <button type="button" role="menuitem" data-favorite-command="rename">重命名</button>
+      <button type="button" role="menuitem" data-favorite-command="remove">删除</button>
+    </div>
+
+    <div class="history-context-menu" role="menu" hidden>
+      <button type="button" role="menuitem" data-history-command="open-new-tab">在新标签页中打开</button>
+      <button type="button" role="menuitem" data-history-command="open-new-window">在新窗口中打开</button>
+      <button type="button" role="menuitem" data-history-command="remove">删除</button>
+      <button type="button" role="menuitem" data-history-command="remove-domain">删除对此网站的所有访问</button>
+    </div>
+
+    <div class="download-context-menu" role="menu" hidden>
+      <button type="button" role="menuitem" data-download-command="open-file">打开文件</button>
+      <button type="button" role="menuitem" data-download-command="open-folder">打开所在文件夹</button>
+      <button type="button" role="menuitem" data-download-command="pause">暂停</button>
+      <button type="button" role="menuitem" data-download-command="resume">继续</button>
+      <button type="button" role="menuitem" data-download-command="cancel">取消</button>
+      <button type="button" role="menuitem" data-download-command="remove">从列表中删除</button>
+    </div>
+
+    <section class="download-shelf" aria-live="polite" hidden>
+      <div class="download-shelf-text">
+        <span class="download-shelf-status"></span>
+        <span class="download-shelf-detail"></span>
+      </div>
+      <div class="download-shelf-actions"></div>
+      <button class="download-shelf-close mdl-glyph" type="button" aria-label="关闭下载状态栏">&#xE711;</button>
+    </section>
+
+    <div class="modal-layer" role="dialog" aria-modal="true" aria-labelledby="close-dialog-title" hidden>
+      <div class="close-dialog">
+        <h2 id="close-dialog-title">要关闭所有标签页吗?</h2>
+        <label class="remember-close"><input type="checkbox">总是关闭所有标签页</label>
+        <div class="dialog-actions">
+          <button class="dialog-button close-all" type="button">全部关闭</button>
+          <button class="dialog-button cancel-close" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script src="micro.js"></script>
+</body>
+</html>

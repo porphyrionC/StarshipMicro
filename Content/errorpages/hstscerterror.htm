@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Certificate error: Navigation blocked</title>
+    <link rel="stylesheet" type="text/css" href="ErrorPageStyles.css">
+    <script src="ErrorPageScripts.js" language="javascript" type="text/javascript"></script>
+</head>
+
+<body onload="goToLocalizedErrorPage()">
+    <div id="Wrapper">
+        <div id="invalidcert">
+            <table>
+                <tr>
+                    <td>
+                        <span id="erroricon">&#xE72F;</span>
+                    </td>
+                    <td>
+                        <h2 id="hstscerterror_header">There is a problem connecting securely to this website</h2>
+                        <p id="hstscerterror_body1">The security certificate presented by this website is not secure.</p>
+                        <p id="hstscerterror_body2">Security certificate problems may indicate an attempt to fool you or intercept any data you send to the server.</p>
+                        <p id="hstscerterror_body3">We recommend that you close this webpage and do not continue to this website.</p>
+                        <br />
+                        <table>
+                            <tr><td><span id="smallgoodicon">&#xE727;</span></td><td><a href="about:home"><id id="hstscerterror_gohome">Go to my homepage instead</id></a></td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>代理服务器错误</title>
+    <link rel="stylesheet" type="text/css" href="ErrorPageStyles.css">
+    <script src="ErrorPageScripts.js" language="javascript" type="text/javascript"></script>
+</head>
+
+<body onload="goToLocalizedErrorPage()">
+    <div id="Wrapper">
+        <div id="proxyerror">
+            <table>
+                <tr>
+                    <td>
+                        <span id="icon">&#xE946;</span>
+                    </td>
+                    <td>
+                        <h1 id="proxyerror_header">无法连接到代理服务器</h1>
+                        <p id="proxyerror_body">尝试此操作</p>
+                        <ul>
+                            <li><id id="proxyerror_firewall">请确保防火墙设置未阻止你的网络访问</id></li>
+                            <li><id id="proxyerror_administrator">请向系统管理员寻求帮助</id></li>
+                        </ul>
+                        <br />
+                        <button class="pushbutton" type="button" onclick="openProxySettings()">转到代理设置</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html> 

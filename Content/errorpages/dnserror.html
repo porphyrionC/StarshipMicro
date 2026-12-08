@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>无法访问此页</title>
+    <link rel="stylesheet" type="text/css" href="ErrorPageStyles.css">
+    <script src="ErrorPageScripts.js?v=2" language="javascript" type="text/javascript"></script>
+    <script language="javascript" type="text/javascript">
+        var L_Unavailable_Title_TEXT = "无法访问此页";
+        var L_Disconnected_Title_TEXT = "你尚未连接";
+
+        window.onload = function () {
+            var url = getUrl();
+            var urlElements = document.getElementsByClassName("webpageURL");
+            for (var i = 0; i < urlElements.length; i++)
+            {
+                urlElements[i].textContent = url;
+            }
+
+            getInfo();
+            goToLocalizedErrorPage();
+        }
+
+        function getInfo()
+        {
+            //first check if user is connected to the internet
+            checkConnection();
+
+            //attach an event to detect changes in network connectivity
+            if (document.addEventListener)
+            {
+                addEventListener("offline", reportConnectionEvent, false);
+            }
+            else
+            {
+                attachEvent("onoffline", reportConnectionEvent);
+            }
+
+            //set events to fire
+            document.body.ononline = reportConnectionEvent;
+            document.body.onoffline = reportConnectionEvent;
+        }
+
+        function checkConnection()
+        {
+            var notConnected = document.getElementById("NotConnected");
+            var pageUnavailable = document.getElementById("PageUnavailable");
+
+            if (navigator.onLine) //the network connection is connected
+            {
+                document.title = L_Unavailable_Title_TEXT;
+
+                notConnected.style.display = "none";
+                pageUnavailable.style.display = "";
+            }
+            else // no internet
+            {
+                document.title = L_Disconnected_Title_TEXT;
+
+                notConnected.style.display = "";
+                pageUnavailable.style.display = "none";
+            }
+        }
+
+        function reportConnectionEvent(e)
+        {
+            if (!e) e = window.event;
+
+            if ('online' == e.type)
+            {
+                setTimeout ( "clickRefresh()", 1000 ); //using a setTimeout to account for any lag between us getting the connected event and the machine obtaining an IP
+            }
+            else if ('offline' == e.type)
+            {
+                checkConnection();
+            }
+            else
+            {
+                checkConnection();
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="Wrapper">
+        <div id="PageUnavailable">
+            <table>
+                <tr>
+                    <td>
+                        <span id="icon">&#x0EB7D;</span>
+                    </td>
+                    <td>
+                        <h1 id="dnserror_unavailable_header">嗯，我们无法访问该页面。</h1>
+                        <p id="dnserror_unavailable_body">尝试此操作</p>
+                        <ul>
+                            <li><id id="dnserror_unavailable_righturl">请确保你的 URL 正确:</id> <span class="webpageURL"></span></li>
+                            <li><a href="#" onclick="clickRefresh(); return false;"><id id="dnserror_unavailable_refresh">刷新页面</id></a></li>
+                            <li><a href="#" onclick="clickSearch(); return false;"><id id="dnserror_unavailable_search">搜索你想要的内容</id></a></li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div id="NotConnected">
+            <table>
+                <tr>
+                    <td>
+                        <span id="icon">&#x0EB7C;</span>
+                    </td>
+                    <td>
+                        <h1 id="dnserror_offline_header">你尚未连接</h1>
+                        <p id="dnserror_offline_body1">Web 因你而不同。</p>
+                        <p id="dnserror_offline_body2">我们会让你重新联机</p>
+                        <ul>
+                            <li><id id="dnserror_offline_checkcables">请检查网络电缆是否已插好。</id></li>
+                            <li><id id="dnserror_offline_airplanemode">请确保你不在飞行模式下。</id></li>
+                            <li><id id="dnserror_offline_wirelessswitch">查看你的无线交换机是否已启用。</id></li>
+                            <li><id id="dnserror_offline_restartrouter">重启路由器。</id></li>
+                        </ul>
+                        <br />
+                        <button class="pushbutton" type="button" onclick="openNetworkSettings()"><id id="dnserror_offline_networksettings">转到网络设置</id></button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html> 

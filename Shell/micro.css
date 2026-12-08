@@ -1,0 +1,338 @@
+/* 星舰微端外壳补充样式：在复刻的 Edge 10240 样式（app.css）之上追加。 */
+
+/* 被宿主隐藏的参考项目入口（导入收藏夹 / 密码管理）。app.css 里给这些元素写了 display，需要强制生效。 */
+.settings-link[hidden],
+.hub-page-header button[hidden],
+.menu-item[hidden],
+.text-link[hidden] {
+  display: none !important;
+}
+
+/* ---------- 启动页：蓝色底 + 白色徽标，与窗口底色一致，外壳就绪后淡出 ---------- */
+.shell-splash {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0078d7;
+  transition: opacity 220ms ease;
+}
+
+.shell-splash img {
+  width: 192px;
+  height: 192px;
+}
+
+.shell-splash.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shell-splash[hidden] {
+  display: none;
+}
+
+/* ---------- 工具栏“星舰优化”按钮 ---------- */
+.tool-button.micro-button {
+  color: #0067b8;
+}
+
+.tool-button.micro-button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool-button.micro-button[aria-expanded="true"] {
+  color: #171717;
+}
+
+body[data-theme="dark"] .tool-button.micro-button {
+  color: #4ca0e0;
+}
+
+body[data-theme="dark"] .tool-button.micro-button[aria-expanded="true"] {
+  color: #f2f2f2;
+}
+
+/* ---------- 星舰优化面板：沿用设置面板的外观 ---------- */
+.micro-panel {
+  position: absolute;
+  z-index: 8;
+  top: 77px;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  overflow: hidden;
+  border-left: 1px solid #d0d0d0;
+  background: #ffffff;
+  color: #171717;
+}
+
+.micro-panel[hidden] {
+  display: none;
+}
+
+body[data-favorites-bar="true"] .micro-panel {
+  top: 121px;
+}
+
+.micro-panel .settings-scroll {
+  padding-top: 4px;
+}
+
+.micro-intro {
+  margin: 12px 0 0;
+  color: #505050;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.micro-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  margin: 10px 0 0;
+  color: #0067c0;
+  font-size: 14px;
+}
+
+.micro-status-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  background: #107c10;
+}
+
+.micro-status.paused .micro-status-dot {
+  background: #9a9a9a;
+}
+
+.micro-status.error .micro-status-dot {
+  background: #e81123;
+}
+
+.micro-page {
+  overflow: hidden;
+  color: #666666;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setting-switch .setting-desc {
+  display: block;
+  margin-top: 4px;
+  color: #666666;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.micro-panel .setting-switch {
+  margin-top: 20px;
+}
+
+.micro-panel .setting-section {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #d0d0d0;
+}
+
+.micro-panel .setting-section h2 {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.micro-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.micro-actions .gray-button {
+  min-height: 34px;
+  padding: 5px 10px;
+  text-align: center;
+}
+
+.micro-actions .micro-marker {
+  background: #0078d7;
+  color: #ffffff;
+}
+
+.micro-actions .micro-marker:hover {
+  background: #106ebe;
+}
+
+.micro-actions .micro-marker:active {
+  background: #005a9e;
+}
+
+.micro-logpath {
+  margin: 12px 0 0;
+  color: #666666;
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-all;
+  user-select: text;
+}
+
+.micro-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  color: #666666;
+  font-size: 12px;
+}
+
+.micro-kv output {
+  color: #171717;
+}
+
+body[data-theme="dark"] .micro-panel {
+  border-left-color: #4a4a4a;
+  color: #f2f2f2;
+  background: #202020;
+}
+
+body[data-theme="dark"] .micro-intro,
+body[data-theme="dark"] .setting-switch .setting-desc,
+body[data-theme="dark"] .micro-logpath,
+body[data-theme="dark"] .micro-kv,
+body[data-theme="dark"] .micro-page {
+  color: #bdbdbd;
+}
+
+body[data-theme="dark"] .micro-status {
+  color: #4ca0e0;
+}
+
+body[data-theme="dark"] .micro-panel .setting-section {
+  border-top-color: #4a4a4a;
+}
+
+body[data-theme="dark"] .micro-kv output {
+  color: #f2f2f2;
+}
+
+body[data-theme="dark"] .micro-actions .gray-button {
+  color: #ffffff;
+  background: #444444;
+}
+
+body[data-theme="dark"] .micro-actions .micro-marker {
+  background: #0078d7;
+}
+
+/* ---------- 提示条（底部居中，宿主会按它的矩形给外壳开“窗口”） ---------- */
+.micro-toast {
+  position: fixed;
+  z-index: 60;
+  bottom: 24px;
+  left: 50%;
+  max-width: min(760px, calc(100% - 48px));
+  padding: 9px 18px;
+  transform: translateX(-50%);
+  border: 1px solid #c8c8c8;
+  color: #111111;
+  background: #f4f4f4;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .16);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.micro-toast[hidden] {
+  display: none;
+}
+
+body[data-theme="dark"] .micro-toast {
+  border-color: #555555;
+  color: #ffffff;
+  background: #2b2b2b;
+}
+
+/* ---------- 标签页右键菜单（沿用参考项目的右键菜单外观） ---------- */
+.tab-context-menu {
+  position: absolute;
+  z-index: 18;
+  width: 186px;
+  padding: 3px 0;
+  border: 1px solid #cfcfcf;
+  background: #f4f4f4;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .12);
+}
+
+.tab-context-menu[hidden] {
+  display: none;
+}
+
+.tab-context-menu button {
+  display: block;
+  width: 100%;
+  height: 29px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: #111111;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tab-context-menu button:hover,
+.tab-context-menu button:focus {
+  outline: 0;
+  background: #dcdcdc;
+}
+
+.tab-context-menu button:disabled {
+  color: #bfbfbf;
+  background: transparent;
+}
+
+.tab-menu-separator {
+  height: 1px;
+  margin: 3px 1px;
+  background: #a9a9a9;
+}
+
+body[data-theme="dark"] .tab-context-menu {
+  border-color: #555555;
+  background: #2b2b2b;
+}
+
+body[data-theme="dark"] .tab-context-menu button {
+  color: #ffffff;
+}
+
+body[data-theme="dark"] .tab-context-menu button:hover,
+body[data-theme="dark"] .tab-context-menu button:focus {
+  background: #444444;
+}
+
+body[data-theme="dark"] .tab-context-menu button:disabled {
+  color: #707070;
+}
+
+body[data-theme="dark"] .tab-menu-separator {
+  background: #5a5a5a;
+}
+
+/* 窄窗口下隐藏文字说明，保证开关可见 */
+@media (max-width: 900px) {
+  .tool-button.micro-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}

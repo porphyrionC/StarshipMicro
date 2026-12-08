@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>无法访问此页</title>
+  <link rel="stylesheet" href="content.css">
+</head>
+<body>
+  <main class="page-area">
+    <section class="error-layout" aria-label="无法访问页面">
+      <svg class="error-art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+        <circle cx="48" cy="46" r="34" fill="currentColor" opacity=".14"/>
+        <path d="M31 64h33a12 12 0 0 0 1.7-23.9A17.5 17.5 0 0 0 35 35.5 14 14 0 0 0 31 64Z" fill="currentColor" opacity=".5"/>
+        <path d="M48 38v15" class="error-art-mark" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="48" cy="60" r="1.9" fill="currentColor"/>
+      </svg>
+      <div class="error-copy">
+        <h1>嗯，我们无法访问该页面。</h1>
+        <p class="http-status"></p>
+        <p>尝试此操作</p>
+        <ul>
+          <li>请确保你的 URL 正确: <span class="failed-url"></span></li>
+          <li><button class="text-link retry-link" type="button">刷新页面</button></li>
+          <li class="back-item" hidden><button class="text-link back-link" type="button">返回上一页</button></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <script src="content.js"></script>
+  <script>
+    (function () {
+      // 地址栏格式：http-error.html?status=502#<失败的网址>
+      var status = parseInt(new URLSearchParams(location.search).get('status'), 10) || 0;
+      var target = location.hash.slice(1);
+      try { target = decodeURIComponent(target); } catch (_) { }
+
+      var reasons = {
+        400: '服务器无法理解这个请求。',
+        401: '这个页面需要登录后才能访问。',
+        403: '服务器拒绝了访问，可能是没有权限，或者需要先登录。',
+        404: '服务器上找不到这个页面，链接可能已经失效。',
+        405: '服务器不支持这种请求方式。',
+        408: '服务器响应超时。',
+        429: '请求过于频繁，服务器暂时拒绝了访问，稍后再试。',
+        500: '服务器内部出错了。',
+        502: '网关或代理服务器收到了无效响应，通常是服务端或网络暂时不可用。',
+        503: '服务器暂时不可用，可能是正在维护或过载，稍后再试。',
+        504: '网关或代理服务器等待上游服务器超时，通常是网络暂时不通。',
+        521: '服务器拒绝了连接（站点源站离线）。',
+        522: '连接超时，服务器没有响应。',
+        523: '服务器源站无法访问。'
+      };
+
+      var statusLine = document.querySelector('.http-status');
+      if (statusLine) {
+        statusLine.textContent = status
+          ? 'HTTP ' + status + (reasons[status] ? ' · ' + reasons[status] : ' · 服务器返回了错误。')
+          : '服务器返回了错误。';
+      }
+      document.title = status ? '无法访问此页 (HTTP ' + status + ')' : '无法访问此页';
+
+      var failedUrl = document.querySelector('.failed-url');
+      if (failedUrl) failedUrl.textContent = target || '';
+
+      function post(action, url) {
+        if (window.chrome && window.chrome.webview) {
+          window.chrome.webview.postMessage({ scope: 'error', action: action, url: url });
+          return true;
+        }
+        return false;
+      }
+
+      document.querySelector('.retry-link').addEventListener('click', function () {
+        if (!target) return;
+        if (!post('retry', target)) location.href = target;
+      });
+
+      if (window.chrome && window.chrome.webview) {
+        var backItem = document.querySelector('.back-item');
+        document.querySelector('.back-link').addEventListener('click', function () {
+          post('go-back', '');
+        });
+        window.chrome.webview.addEventListener('message', function (event) {
+          var message = event.data || {};
+          if (message.type === 'error-history' && message.canGoBack && backItem) backItem.hidden = false;
+        });
+        post('query-history', '');
+      }
+    })();
+  </script>
+</body>
+</html>

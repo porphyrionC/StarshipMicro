@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新建标签页</title>
+  <style>
+    :root {
+          --nt-text: #1a1a1a;
+          --nt-text-2: #565656;
+          --nt-text-3: #767676;
+          --nt-accent: #0067b8;
+          --nt-accent-hover: #005a9e;
+          --nt-surface: #ffffff;
+          --nt-line: #c8c8c8;
+          --nt-font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; margin: 0; }
+        body {
+          color: var(--nt-text);
+          background: #f3f3f3;
+          font-family: var(--nt-font);
+          font-size: 13px;
+          -webkit-font-smoothing: antialiased;
+        }
+        .newtab-page {
+          display: flex;
+          flex-direction: column;
+          min-height: 100%;
+          padding: 64px 24px 40px;
+        }
+        .newtab-content {
+          width: min(660px, calc(100% - 16px));
+          margin: 0 auto;
+          text-align: center;
+        }
+        h1 {
+          margin: 0 0 6px;
+          font-size: 26px;
+          font-weight: 400;
+          letter-spacing: -.01em;
+          line-height: 1.25;
+        }
+        .hero-sub {
+          margin: 0 0 26px;
+          color: var(--nt-text-2);
+          font-size: 12.5px;
+        }
+        .search-form {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          height: 40px;
+          padding: 0 4px 0 12px;
+          border: 1px solid var(--nt-line);
+          border-radius: 2px;
+          background: var(--nt-surface);
+          box-shadow: none;
+        }
+        .search-form:hover { border-color: #9a9a9a; }
+        .search-form:focus-within { border-color: var(--nt-accent); box-shadow: none; }
+        .search-input-wrap { display: flex; align-items: center; flex: 1; min-width: 0; gap: 9px; }
+        .search-icon {
+          display: block;
+          width: 15px;
+          height: 15px;
+          flex: 0 0 15px;
+          background-color: #5a5a5a;
+          -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.8' cy='10.8' r='6.3'/%3E%3Cpath d='M15.6 15.6 20 20'/%3E%3C/svg%3E") center/15px 15px no-repeat;
+        }
+        .search-form input {
+          width: 100%;
+          height: 100%;
+          padding: 0;
+          border: 0;
+          outline: 0;
+          color: var(--nt-text);
+          background: transparent;
+          font-family: inherit;
+          font-size: 13.5px;
+        }
+        .search-form input::placeholder { color: #8a8a8a; }
+        .search-form button {
+          display: grid;
+          place-items: center;
+          width: 30px;
+          height: 30px;
+          flex: 0 0 30px;
+          padding: 0;
+          border: 0;
+          border-radius: 2px;
+          color: #fff;
+          background: var(--nt-accent);
+          cursor: pointer;
+        }
+        .search-form button:hover { background: var(--nt-accent-hover); }
+        .search-form button:focus-visible { outline: 1px solid var(--nt-accent); outline-offset: 1px; }
+        .search-form button svg { width: 15px; height: 15px; }
+    
+        .newtab-section-title {
+          margin: 34px 0 10px;
+          color: var(--nt-text-3);
+          font-size: 11.5px;
+          font-weight: 600;
+          letter-spacing: .06em;
+          text-align: center;
+        }
+        .newtab-links {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 6px;
+          margin: 0 auto;
+        }
+        .newtab-links:empty { display: none; }
+        .newtab-links:empty + .newtab-hint { display: block; }
+        .newtab-link {
+          display: flex;
+          width: 96px;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 6px 8px;
+          border: 1px solid transparent;
+          border-radius: 2px;
+          color: var(--nt-text);
+          background: transparent;
+          font: inherit;
+          cursor: pointer;
+        }
+        .newtab-link:hover { border-color: var(--nt-line); background: #eaeaea; }
+        .newtab-link:active { background: #e0e0e0; }
+        .newtab-link:focus-visible { outline: 1px solid var(--nt-accent); outline-offset: -1px; }
+        .newtab-link-icon {
+          display: grid;
+          place-items: center;
+          width: 40px;
+          height: 40px;
+          flex: 0 0 40px;
+          border-radius: 3px;
+          color: #fff;
+          background: #0067b8 center / 26px no-repeat;
+          box-shadow: none;
+          font-size: 0;
+        }
+        .newtab-link-icon::before {
+          width: 20px;
+          height: 20px;
+          background-color: currentColor;
+          color: #fff;
+          content: "";
+          -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.2'/%3E%3Cpath d='M4 12h16M12 3.8c2.4 2.3 3.6 5.1 3.6 8.2s-1.2 5.9-3.6 8.2c-2.4-2.3-3.6-5.1-3.6-8.2s1.2-5.9 3.6-8.2Z'/%3E%3C/svg%3E") center/20px 20px no-repeat;
+        }
+        .newtab-link-icon.has-image::before { display: none; }
+        .newtab-link-title {
+          width: 100%;
+          overflow: hidden;
+          color: var(--nt-text-2);
+          font-size: 12px;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .newtab-link:hover .newtab-link-title { color: var(--nt-text); }
+        .newtab-hint { display: none; margin: 16px 0 0; color: var(--nt-text-3); font-size: 12px; }
+    
+        body[data-theme="dark"] {
+          --nt-text: #f2f2f2;
+          --nt-text-2: #bdbdbd;
+          --nt-text-3: #8f8f8f;
+          --nt-surface: #242424;
+          --nt-line: #4a4a4a;
+          color-scheme: dark;
+        }
+        body[data-theme="dark"] { background: #1b1b1b; }
+        body[data-theme="dark"] .newtab-link:hover { background: #2c2c2c; }
+    
+        @media (max-width: 720px) {
+          .newtab-page { padding-top: 40px; }
+          .newtab-content { width: 100%; }
+        }
+  </style>
+</head>
+<body>
+  <main class="newtab-page">
+    <section class="newtab-content">
+      <h1>接下来做什么？</h1>
+      <form class="search-form" autocomplete="off">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input type="text" placeholder="搜索或输入网址" aria-label="搜索或输入网址">
+        </div>
+        <button type="submit" aria-label="搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </form>
+      <p class="newtab-section-title">常用站点</p>
+      <div class="newtab-links" aria-label="常用站点"></div>
+      <p class="newtab-hint">收藏网页后，它们会出现在这里。</p>
+    </section>
+  </main>
+  <script src="content.js"></script>
+  <script>
+    (function () {
+      var hasHost = !!(window.chrome && window.chrome.webview);
+      var form = document.querySelector('.search-form');
+      var input = form.querySelector('input');
+      var links = document.querySelector('.newtab-links');
+
+      function post(message) {
+        if (hasHost) window.chrome.webview.postMessage(message);
+      }
+
+      // 与浏览器一致：在页面搜索框输入时，把输入焦点交给外壳地址栏。
+      input.addEventListener('focus', function () {
+        post({ scope: 'newtab', action: 'focus-address' });
+      });
+      input.addEventListener('mousedown', function (event) {
+        if (hasHost) event.preventDefault();
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var value = input.value.trim();
+        if (!value) return;
+        var target = /^(https?:\/\/)/i.test(value) ? value : (/^[^\s]+\.[^\s]+$/.test(value) ? 'https://' + value : 'https://cn.bing.com/search?q=' + encodeURIComponent(value));
+        if (hasHost) post({ scope: 'tabs', action: 'navigate', url: target });
+        else window.location.href = target;
+      });
+
+      function renderLinks(items) {
+        links.replaceChildren();
+        (items || []).forEach(function (item) {
+          if (!item || !item.Url) return;
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'newtab-link';
+          button.title = item.Url;
+          var icon = document.createElement('span');
+          icon.className = 'newtab-link-icon';
+          if (item.Favicon) {
+            icon.style.backgroundImage = 'url("' + item.Favicon + '")';
+            icon.classList.add('has-image');
+          }
+          var title = document.createElement('span');
+          title.className = 'newtab-link-title';
+          title.textContent = item.Title || item.Url;
+          button.append(icon, title);
+          button.addEventListener('click', function () {
+            post({ scope: 'tabs', action: 'navigate', url: item.Url });
+          });
+          links.append(button);
+        });
+      }
+
+      if (hasHost) {
+        window.chrome.webview.addEventListener('message', function (event) {
+          var message = event.data || {};
+          if (message.type === 'newtab-links') renderLinks(message.links);
+        });
+        post({ scope: 'newtab', action: 'ready' });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML DIR="ltr">
+<HEAD>
+    <link rel="stylesheet" type="text/css" href="TridentErrorPageStyles.css">
+    <link rel="stylesheet" type="text/css" href="TridentErrorPageStyles.css">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html;  charset=UTF-8">
+<META HTTP-EQUIV="MSThemeCompatible" CONTENT="Yes">
+<TITLE>Reported Unsafe Website: Navigation Blocked</TITLE>
+
+<script src="res://ieframe.dll/errorPageStrings.js" language="javascript" type="text/javascript">
+</script>
+<script src="res://WebBrowserControlRes.dll/errorPageStrings.js" language="javascript" type="text/javascript">
+</script>
+<script src="httpErrorPagesScripts.js" language="javascript" type="text/javascript">
+</script>
+
+<script src="phishsite.js" language="javascript" type="text/javascript">
+</script>
+
+<script language="javascript" type="text/javascript">
+
+    function expandCollapsePhish(elem, changeImage) {
+        if (document.getElementById) {
+            ecBlock = document.getElementById(elem);
+            elemImage = document.getElementById(elem + "Span");
+
+            if (ecBlock != undefined && ecBlock != null) {
+                var displayValue = getDisplayValue(ecBlock);
+                if (displayValue == "none" || displayValue == null || displayValue == "") {
+                    //shows the info.
+                    ecBlock.style.display = "block";
+                    if (changeImage) {
+                        //Just got in expanded mode. Thus, change image to "collapse"
+                        elemImage.innerHTML = "&#xE09C;";
+                    }
+                }
+                else if (displayValue == "block") {
+                    //hide info
+                    ecBlock.style.display = "none";
+                    if (changeImage) {
+                        //Just got in collapsed mode. Thus, change image to "expand"
+                        elemImage.innerHTML = "&#xE09D;";
+                    }
+                }
+                else {
+                    //catch any weird circumstances.
+                    ecBlock.style.display = "block";
+                    if (changeImage) {
+                        elemImage.innerHTML = "&#xE09C;";
+                    }
+                }
+            }//end check ecBlock
+        }//end getElemById
+    }//end expandCollapse
+</script>
+</head>
+
+<body ONLOAD="BodyLoad();javascript:expandCollapsePhish('infoBlockID', true); initMoreInfo('infoBlockID')" class="securityError">
+<table border="0" cellpadding="0" cellspacing="0" class="outerbox">  
+<tr>
+<td></td>
+<td>   
+<table border="0" cellpadding="0" cellspacing="0" class="innerbox">
+  <!-- Main title -->
+  <tr> 
+    <td id="shieldIconAlign" align="middle" valign="top" rowspan="3">
+        <span id="erroricon">&#xE72F</span>
+    </td>
+    <td id="mainTitleAlign" align="left" width="*">
+      <h2 id="mainTitle"></h2>
+    </td>
+  </tr>
+  <tr>
+    <td> 
+      <div class="h1text" ID="contentlocations" name="contentlocations"></div>
+      <div class="h1text" ID="hostsite" name="hostsite"></div>
+    </td>
+  </tr>
+  <tr> 
+    <!-- This row is for the the divider-->	
+    <td id="errorCodeAlign" class="errorCodeAndDivider" align="right">
+    </td>
+  </tr>
+  <!-- Error Body -->
+  <!-- Recommendation-->
+  <tr> 
+    <td>&nbsp;</td>
+    <td style="padding-bottom: .6em"><p id="recommendation">We&rsquo;ve got you covered, but we recommend that you do not continue to this website, because it has been reported to Microsoft for containing a threat.</p></td>
+  </tr>
+  <!-- go to homepage-->
+  <tr> 
+    <td>&nbsp;</td>
+    <td id="gotoHomePageAlign" aria-labelledby="gotoHomepage"> 
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>  
+            <td valign="middle">
+              <a href="#" onclick="javascript: window.close(); return false;" id="homepagelink"><ID id="gotoHomepage"><span class="textSizep">Close this tab</span></ID></a>
+            </td>
+          </tr>
+        </table>
+     </td>
+  </tr>
+  <!-- What is PF?-->
+  <tr> 
+    <td id="whatIsPF1Align" align="right">&nbsp; </td>
+    <td id="whatIsPF2Align" align="left"> 
+      <h2 id="WhatisPF"> 
+        <table>
+          <tr> 
+            <td style="padding-top: .5em; padding-bottom: .5em; padding-right: .5em">
+              <a href="#" id="moreInformationDropdownLink" style="text-decoration: none;" onclick="javascript: expandCollapsePhish('infoBlockID', true); return false;"><span id="infoBlockIDSpan" class="smallicon">&#xE09C;</span></a>
+            </td>
+            <td style="padding-top: .5em; padding-bottom: .5em; padding-right: .5em">
+                <a href="#" style="text-decoration: none;" onclick="javascript: expandCollapsePhish('infoBlockID', true); return false;"><span id="moreInfoContainer"></span></a>
+            </td>
+          </tr>
+        </table>
+      </h2>
+      <div id="infoBlockID" class="infoBlock">  
+        This website has been reported to contain the following threats: 
+        <ul>
+          <li id="PhishingThreat" name="PhishingThreat" style="display:none"></li>
+          <li id="MalwareThreat" name="MalwareThreat" style="display:none"></li>
+        </ul>
+        <br />
+
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr id="PhishingLearn" style="display:none"> 
+              <td style="width:30px; align-content:center"><span class="smallicon">&nbsp;&nbsp;&nbsp;&#xE236;</span></td>
+            <td style="padding-bottom: .3em;" aria-labelledby="learnMorePhishingText"> <a href='javascript:makeLearnPhishingURL();'><ID id="learnMorePhishingText">Learn more about phishing</ID></a> </td>
+          </tr>
+
+          <tr id="MalwareLearn" style="display:none"> 
+              <td style="width:30px; align-content:center"><span class="smallicon">&nbsp;&nbsp;&nbsp;&#xE236;</span></td>
+            <td style="padding-bottom: .3em;" aria-labelledby="learnMoreMalwareText"> <a href='javascript:makeLearnMalwareURL();'><ID id="learnMoreMalwareText">Learn more about malicious software</ID></a></td>
+          </tr>
+
+          <tr id="DoReportSafe" style="display:block"> 
+            <td style="width:30px; align-content:center"><span class="smallicon">&nbsp;&nbsp;&nbsp;&#xE236;</span></td>
+            <td style="padding-bottom: .3em;" aria-labelledby="reportSite"> <a href='javascript:makeReportURL();'><ID id="reportSite">Report that this site does not contain threats</ID></a></td>
+          </tr>
+
+          <tr id="DoOverride" style="display:none"> 
+              <td style="width:30px" aria-labelledby="notRecommendedIcon"><span id="smallerroricon" class="actionIcon">&#xE72F</span></td>
+            <td style="padding-bottom: .5em;" aria-labelledby="continueToSite"> <a href='' name="overrideLink" ID="overrideLink"><ID id="continueToSite">Disregard and continue (not recommended)</ID></a></td>
+          </tr>
+        </table>
+
+      </div></td>
+  </tr>
+</table>
+</td>
+</table>
+<table class="branding">
+    <tr>
+        <td>
+        <h4>Microsoft SmartScreen</h4>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

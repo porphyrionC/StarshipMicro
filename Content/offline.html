@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>你尚未连接</title>
+  <link rel="stylesheet" href="content.css">
+</head>
+<body>
+  <main class="page-area">
+    <section class="error-layout" aria-label="你尚未连接">
+      <svg class="error-art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+        <circle cx="48" cy="48" r="34" fill="currentColor" opacity=".14"/>
+        <path d="M25 39a33 33 0 0 1 46 0" class="error-art-mark" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M33 48a24 24 0 0 1 30 0" class="error-art-mark" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M41 57a14 14 0 0 1 14 0" class="error-art-mark" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="48" cy="66" r="2.2" fill="currentColor"/>
+      </svg>
+      <div class="offline-copy">
+        <h1>你尚未连接</h1>
+        <p>没有网络连接，暂时无法打开这个页面。</p>
+        <p>可以试试：</p>
+        <ul>
+          <li>检查网络电缆是否插好。</li>
+          <li>确认没有处于飞行模式。</li>
+          <li>确认无线网络已启用。</li>
+          <li>重启路由器后再试。</li>
+        </ul>
+        <button class="page-button offline-settings" type="button">转到网络设置</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.querySelector('.offline-settings').addEventListener('click', function () {
+      if (window.chrome && window.chrome.webview) {
+        window.chrome.webview.postMessage({ scope: 'error', action: 'open-network-settings' });
+      } else {
+        location.href = 'ms-settings:network-wifi';
+      }
+    });
+  </script>
+</body>
+</html>
